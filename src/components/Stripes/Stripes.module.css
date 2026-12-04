@@ -16,7 +16,7 @@
   position: absolute;
   top: 0;
   width: 3.2%;
-  height: calc(38.72% + 76px);
+  height: calc(38.72% + 106px);
   background: #fff;
   will-change: transform, opacity;
 }
@@ -83,6 +83,6 @@
 
 @media (max-width: 639px) {
   .stripe {
-    height: calc(40.48% + 76px);
+    height: calc(40.48% + 106px);
   }
 }
