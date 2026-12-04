@@ -1,6 +1,6 @@
 # Sneaker Shop — Landing page
 
-Landing page React (Vite + TypeScript + CSS Modules) avec un slideshow de 3 sneakers, animations CSS, parallaxe, curseur personnalisé, musique de fond et images optimisées AVIF/WebP.
+Landing page React (Vite + TypeScript + CSS Modules) avec un slideshow de 4 sneakers, animations CSS, parallaxe, curseur personnalisé, musique de fond et images optimisées AVIF/WebP.
 
 ## Accessibilité et performances
 
@@ -55,7 +55,7 @@ src/
                         # PlayPauseButton, CategoryPage, SlideCounter,
                         # CustomCursor
   config.ts             # TIMING, FX, largeurs d'images et marque
-  data/shoes.ts         # Les 3 slides (nom, description, image, couleurs)
+  data/shoes.ts         # Les 4 slides (nom, description, image, couleurs)
   data/navigation.ts    # Liens de navigation et routes associées
   data/images.manifest.json # Dimensions des images générées
   hooks/                # Slideshow, parallaxe, navbar au scroll
@@ -71,7 +71,7 @@ scripts/                # Contraste et optimisation des images
 
 ## Remplacer les assets
 
-- **Chaussures** : dépose les PNG (fond transparent) dans `src/assets/originals/` puis lance `npm run optimize:images`. Les noms attendus sont `Jordan1_Blue.png`, `Jordan1_Red.png` et `Jordan1_Green.png`.
+- **Chaussures** : dépose les PNG (fond transparent) dans `src/assets/originals/` puis lance `npm run optimize:images`. Les noms attendus sont `Jordan1_Blue.png`, `Jordan1_Red.png`, `Jordan1_Green.png` et `Jordan1_Yellow.png`.
 - **Logo** : remplace `src/assets/logo/logo_of_entreprise.png` (hauteur affichée ≈ 28 px, largeur auto) puis relance `npm run optimize:images` pour le WebP et l'OG image.
 - **Musique** : remplace `public/audio/song.mp3`.
 

@@ -35,7 +35,7 @@ test('shows the slide counter and progress ring after playback starts', async ({
 
   await page.getByRole('button', { name: /play slideshow/i }).click();
 
-  await expect(page.locator('p.sr-only[aria-live]')).toHaveText('Slide 1 of 3');
+  await expect(page.locator('p.sr-only[aria-live]')).toHaveText('Slide 1 of 4');
 
   const ring = page.locator('svg[class*="ring"] circle[class*="ringProgress"]');
   await expect(ring).toBeAttached();

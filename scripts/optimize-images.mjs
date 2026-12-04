@@ -16,6 +16,14 @@ const COLORS = {
   blue: 'Jordan1_Blue.png',
   red: 'Jordan1_Red.png',
   green: 'Jordan1_Green.png',
+  yellow: 'Jordan1_Yellow.png',
+};
+
+const WEBP_QUALITY = {
+  blue: 66,
+  red: 66,
+  green: 66,
+  yellow: 62,
 };
 
 const TARGETS = {
@@ -49,7 +57,11 @@ for (const [color, filename] of Object.entries(COLORS)) {
 
   for (const width of WIDTHS) {
     const avif = await (await resizeTo(source, width)).avif({ quality: 45, effort: 4 }).toBuffer();
-    const webp = await (await resizeTo(source, width)).webp({ quality: 66 }).toBuffer();
+    const webp = await (
+      await resizeTo(source, width)
+    )
+      .webp({ quality: WEBP_QUALITY[color] ?? 66 })
+      .toBuffer();
 
     await writeFile(resolve(shoesOutDir, `jordan1-${color}-${width}.avif`), avif);
     await writeFile(resolve(shoesOutDir, `jordan1-${color}-${width}.webp`), webp);

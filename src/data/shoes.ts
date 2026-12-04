@@ -1,5 +1,5 @@
 export type Shoe = {
-  id: 'blue' | 'red' | 'green';
+  id: 'blue' | 'red' | 'green' | 'yellow';
   name: string;
   description: string;
   colorName: string;
@@ -46,5 +46,17 @@ export const shoes: Shoe[] = [
     bgColor: '#0B6B3A',
     dotColor: '#0B6B3A',
     shadowColor: '#042514',
+  },
+  {
+    id: 'yellow',
+    name: 'JORDAN',
+    description:
+      'A golden-yellow edition with a bold look. Premium leather, cushioned comfort and a classic silhouette built to stand out.',
+    colorName: 'yellow',
+    alt: 'Air Jordan 1 high-top sneaker in yellow, white and black',
+    imageBase: '/images/shoes/jordan1-yellow',
+    bgColor: '#7C5E00',
+    dotColor: '#F2B705',
+    shadowColor: '#2E2200',
   },
 ];
