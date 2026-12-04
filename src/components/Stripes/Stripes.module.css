@@ -16,7 +16,7 @@
   position: absolute;
   top: 0;
   width: 3.2%;
-  height: calc(44% + 45px);
+  height: calc(44% + 55px);
   background: #fff;
   will-change: transform, opacity;
 }
