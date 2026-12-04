@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8CSKlv.woff2') format('woff2');
+}
+
 :root {
   --font-ui: 'Chakra Petch', 'Rajdhani', system-ui, sans-serif;
   --font-watermark: 'Anton', 'Archivo Black', sans-serif;
