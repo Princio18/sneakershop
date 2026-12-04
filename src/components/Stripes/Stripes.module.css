@@ -1,0 +1,82 @@
+.parallax {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform: translate(calc(var(--px, 0) * 0.5vw), calc(var(--py, 0) * 0.5vh));
+  pointer-events: none;
+  will-change: transform;
+}
+
+.stripes {
+  position: absolute;
+  inset: 0;
+}
+
+.stripe {
+  position: absolute;
+  top: 0;
+  width: 3.2%;
+  height: calc(44% + 45px);
+  background: #fff;
+  will-change: transform, opacity;
+}
+
+.exiting {
+  animation: stripeExit var(--shoe-exit) cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.entering {
+  animation: stripeEnter var(--shoe-enter) cubic-bezier(0.55, 0.05, 0.25, 1) both;
+  animation-delay: calc(var(--i) * var(--stripe-stagger, 60ms));
+}
+
+@keyframes stripeExit {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+}
+
+@keyframes stripeEnter {
+  from {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exiting {
+    animation: stripeFadeOut 500ms ease both;
+  }
+
+  .entering {
+    animation: stripeFadeIn 500ms ease both;
+    animation-delay: 0ms;
+  }
+
+  @keyframes stripeFadeOut {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes stripeFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

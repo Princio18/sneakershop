@@ -1,0 +1,91 @@
+.page {
+  position: relative;
+  width: 100%;
+  overflow-x: hidden;
+  transition: background-color var(--bg-fade) ease;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  inset: -8%;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.1), transparent 60%);
+  filter: blur(70px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  width: 89vw;
+  height: 88vh;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+  isolation: isolate;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.featured {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 12vh 8vw;
+  background: #0b0b0f;
+  color: #fff;
+}
+
+.featuredInner {
+  width: min(720px, 100%);
+}
+
+.featuredEyebrow {
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.featuredTitle {
+  margin: 0;
+  font-family: var(--font-watermark);
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.featuredText {
+  margin: 24px 0 0;
+  max-width: 46ch;
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.6;
+  color: #e7e7ea;
+}
+
+@media (max-width: 639px) {
+  .card {
+    width: 94vw;
+    height: 92vh;
+    border-radius: 20px;
+  }
+}

@@ -1,0 +1,159 @@
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  z-index: 3;
+  width: 37%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.float {
+  animation: float var(--float-period, 4s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.parallax {
+  transform: translate(calc(var(--px, 0) * 1.2vw), calc(var(--py, 0) * 1.05vh));
+  will-change: transform;
+}
+
+.motion {
+  will-change: transform, opacity;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.shadow {
+  position: absolute;
+  z-index: -1;
+  left: 14%;
+  bottom: -2%;
+  width: 72%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--shadow-color) 0%, transparent 70%);
+  filter: blur(14px);
+  opacity: 1;
+  transition:
+    opacity 300ms ease,
+    filter 300ms ease;
+}
+
+.exiting {
+  animation: shoeExit var(--shoe-exit) cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.entering {
+  animation: shoeEnter var(--shoe-enter) cubic-bezier(0.55, 0.05, 0.25, 1) both;
+}
+
+.shadowExiting {
+  animation: shadowExit var(--shoe-exit) cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.shadowEntering {
+  animation: shadowEnter var(--shoe-enter) cubic-bezier(0.55, 0.05, 0.25, 1) both;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(calc(var(--float-amp, 6px) * -1));
+  }
+  50% {
+    transform: translateY(var(--float-amp, 6px));
+  }
+}
+
+@keyframes shoeExit {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+}
+
+@keyframes shoeEnter {
+  from {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shadowExit {
+  to {
+    opacity: 0;
+    filter: blur(24px);
+    transform: scaleX(0.55);
+  }
+}
+
+@keyframes shadowEnter {
+  from {
+    opacity: 0;
+    filter: blur(24px);
+    transform: scaleX(0.55);
+  }
+  to {
+    opacity: 1;
+    filter: blur(14px);
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
+
+  .exiting {
+    animation: shoeFadeOut 500ms ease both;
+  }
+
+  .entering {
+    animation: shoeFadeIn 500ms ease both;
+  }
+
+  .shadowExiting,
+  .shadowEntering {
+    animation: none;
+  }
+
+  @keyframes shoeFadeOut {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes shoeFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@media (max-width: 639px) {
+  .stage {
+    top: 45%;
+    width: 70%;
+  }
+}

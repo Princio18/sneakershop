@@ -1,0 +1,74 @@
+.company {
+  position: absolute;
+  left: 81.5%;
+  top: 28%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  width: 14%;
+  color: #fff;
+}
+
+.intro {
+  margin: 0;
+  font-size: clamp(12px, 0.95vw, 13px);
+  line-height: 1.6;
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 3%;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 14px;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.social:hover,
+.social:focus-visible {
+  background: #fff;
+  color: var(--current-bg);
+  transform: translateY(-2px);
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2.5%;
+  font-size: clamp(12px, 0.8vw, 13px);
+}
+
+.contact a {
+  padding: 4px 0;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1023px) {
+  .intro {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .company {
+    display: none;
+  }
+}

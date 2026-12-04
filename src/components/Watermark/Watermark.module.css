@@ -1,0 +1,30 @@
+.parallax {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translate(calc(var(--px, 0) * -0.7vw), calc(var(--py, 0) * -0.5vh));
+  pointer-events: none;
+  will-change: transform;
+}
+
+.watermark {
+  position: absolute;
+  left: 14%;
+  top: 17%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 71%;
+  height: 53%;
+  font-family: var(--font-watermark);
+  font-weight: 400;
+  font-size: clamp(8rem, 42vw, 80rem);
+  line-height: 0.75;
+  letter-spacing: -0.03em;
+  color: #fff;
+  opacity: 0.2;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  contain: layout paint;
+}
